@@ -29,6 +29,11 @@
   --field: #ffffff; /* fond des champs de saisie */
   --header-bg: rgba(252, 252, 250, 0.88); /* en-tête collant translucide */
 
+  /* Familles de polices pour les styles inline (`var(--serif)`, `var(--sans)`).
+     Les variables --font-* viennent de next/font, posées sur <html>. */
+  --sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+
   /* Courbe d'accélération partagée (reprise de EASE dans le prototype). */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
