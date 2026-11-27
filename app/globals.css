@@ -140,6 +140,14 @@ input:focus-visible,
   border-radius: 8px;
 }
 
+/* Landing : bandeau défilant et curseur clignotant. */
+@keyframes marge-marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes marge-blink {
+  50% { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
