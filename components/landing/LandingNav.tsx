@@ -7,7 +7,8 @@ import { GithubMark } from "@/components/ui/GithubMark";
 import { useAuthed } from "@/components/landing/useAuthed";
 
 export const GITHUB_URL = "https://github.com/Kofi04/marge";
-export const DEMO_ARTICLE = "/@yao/le-bloc-et-pas-la-ligne";
+// L'article de démo a été réattribué à @kofi (scripts/reassign-demo.mjs).
+export const DEMO_ARTICLE = "/@kofi/le-bloc-et-pas-la-ligne";
 
 export function Logo({ size = 22 }: { size?: number }) {
   return (
