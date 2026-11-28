@@ -70,6 +70,22 @@ async function main() {
       `insert into articles (author_id, slug, title, status) values ('${yao}', 'test-accept-${Date.now()}', 'Test accept', 'published') returning id;`,
     )
   ).data[0].id;
+
+  // Le nettoyage est dans un finally : si un test plante, l'article de test
+  // ne doit pas rester en base (ce script tourne contre la vraie base).
+  try {
+    await runTests(art, yao, selim);
+  } finally {
+    await sql(`delete from notifications where (payload->>'article_id')='${art}';`);
+    await sql(`delete from articles where id='${art}';`);
+  }
+
+  console.log(`\n${passed} assertion(s) OK, ${failed} échec(s).`);
+  process.exit(failed ? 1 : 0);
+}
+
+/** Runs the accept_suggestion scenarios against the isolated test article. */
+async function runTests(art, yao, selim) {
   const blocks = JSON.stringify([
     { id: "t1", type: "p", text: "Phrase initiale à corriger." },
     { id: "t2", type: "p", text: "Second paragraphe stable." },
@@ -122,13 +138,6 @@ async function main() {
   check("double appel : 2e acceptation rejetée ('not_open')", !r4.ok && /not_open/.test(r4.error), r4.error);
   const revCount = (await sql(`select count(*) as n from revisions where article_id='${art}';`)).data[0].n;
   check("double appel : une seule révision N+1 (total = 2)", Number(revCount) === 2, `total=${revCount}`);
-
-  // Nettoyage.
-  await sql(`delete from notifications where (payload->>'article_id')='${art}';`);
-  await sql(`delete from articles where id='${art}';`);
-
-  console.log(`\n${passed} assertion(s) OK, ${failed} échec(s).`);
-  process.exit(failed ? 1 : 0);
 }
 
 main().catch((e) => {
