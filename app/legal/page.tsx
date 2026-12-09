@@ -197,9 +197,11 @@ export default function LegalPage() {
 
       <Section id="fin" title="9. Suppression du compte">
         <p>
-          Vous pouvez demander la suppression de votre compte à tout moment, en écrivant à <ContactLink /> depuis
-          l&apos;adresse e-mail associée au compte. La suppression est effectuée dans un délai d&apos;un mois. Elle
-          efface votre profil, vos articles, vos propositions, vos commentaires, vos abonnements et vos signalements.
+          Vous pouvez supprimer votre compte à tout moment, depuis la « Zone de danger » de la page Réglages. La
+          suppression est immédiate et définitive : elle efface votre profil, vos articles et leurs révisions, vos
+          propositions, vos commentaires, vos abonnements, vos blocages et vos signalements. Si vous ne pouvez plus vous
+          connecter, écrivez à <ContactLink /> depuis l&apos;adresse e-mail associée au compte : la suppression sera
+          faite dans un délai d&apos;un mois.
         </p>
         <p>
           Exception : un texte que vous avez proposé et qu&apos;un auteur a accepté fait partie de son article (voir

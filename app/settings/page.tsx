@@ -7,6 +7,7 @@ import { SettingsForm } from "@/components/settings/SettingsForm";
 import { EmailPrefToggle } from "@/components/settings/EmailPrefToggle";
 import { BlockedUsersList } from "@/components/settings/BlockedUsersList";
 import { NotificationsList } from "@/components/settings/NotificationsList";
+import { DeleteAccount } from "@/components/settings/DeleteAccount";
 import { C } from "@/lib/tokens";
 
 export const dynamic = "force-dynamic";
@@ -54,6 +55,13 @@ export default async function SettingsPage() {
             Notifications
           </h2>
           <NotificationsList items={notifications} userId={userId} />
+        </section>
+
+        <section style={{ marginTop: 56 }}>
+          <h2 style={{ fontSize: 12, fontWeight: 700, letterSpacing: ".06em", textTransform: "uppercase", color: C.delInk, margin: "0 0 16px" }}>
+            Zone de danger
+          </h2>
+          <DeleteAccount handle={profile.handle} />
         </section>
       </main>
     </div>

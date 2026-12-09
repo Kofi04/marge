@@ -216,8 +216,8 @@ export default function PrivacyPage() {
             ou Google, ou écrivez-nous pour la retirer.
           </li>
           <li>
-            <b>Effacement</b> : vous pouvez supprimer vos articles vous-même, et demander la suppression complète de
-            votre compte.
+            <b>Effacement</b> : vous pouvez supprimer vos articles vous-même, et supprimer votre compte entier depuis la
+            page Réglages (« Zone de danger »). La suppression est immédiate.
           </li>
           <li>
             <b>Opposition</b> et <b>limitation</b> du traitement, dans les conditions prévues par la loi.
